@@ -1,0 +1,85 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home - Task Management";
+}
+
+<div class="container">
+    <div class="text-center mt-5">
+        <h1 class="display-3 fw-bold">📋 Task Management System</h1>
+        <p class="lead text-muted mt-3">
+            A modern task management application built with .NET 8 and Razor Pages
+        </p>
+
+        <div class="mt-5">
+            <a asp-page="/Tasks/Index" class="btn btn-primary btn-lg px-5 py-3 shadow">
+                <i class="bi bi-list-task"></i> View All Tasks
+            </a>
+            <a asp-page="/Tasks/Create" class="btn btn-success btn-lg px-5 py-3 shadow ms-3">
+                <i class="bi bi-plus-circle"></i> Create New Task
+            </a>
+        </div>
+    </div>
+
+    <div class="row mt-5 g-4">
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm h-100">
+                <div class="card-body">
+                    <div class="display-4 text-primary mb-3">⚡</div>
+                    <h5 class="card-title">High Performance</h5>
+                    <p class="card-text text-muted">
+                        Built with .NET 8 for blazing fast performance and modern async operations
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm h-100">
+                <div class="card-body">
+                    <div class="display-4 text-success mb-3">🎯</div>
+                    <h5 class="card-title">Easy to Use</h5>
+                    <p class="card-text text-muted">
+                        Simple and intuitive interface for managing your daily tasks efficiently
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm h-100">
+                <div class="card-body">
+                    <div class="display-4 text-info mb-3">💾</div>
+                    <h5 class="card-title">SQLite Database</h5>
+                    <p class="card-text text-muted">
+                        Lightweight SQLite database with Entity Framework Core for data persistence
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-8 offset-md-2">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title">🚀 Key Features</h4>
+                    <ul class="list-unstyled mt-3">
+                        <li class="mb-2">✅ Create, Read, Update, Delete (CRUD) operations</li>
+                        <li class="mb-2">✅ Priority-based task management (Low, Medium, High)</li>
+                        <li class="mb-2">✅ Task filtering by status and priority</li>
+                        <li class="mb-2">✅ Due date tracking with visual indicators</li>
+                        <li class="mb-2">✅ Responsive design with Bootstrap 5</li>
+                        <li class="mb-2">✅ Modern .NET 8 architecture</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5 mb-5">
+        <p class="text-muted">
+            <strong>Demo Application</strong> - SE310.Q12 - Group 2
+        </p>
+    </div>
+</div>

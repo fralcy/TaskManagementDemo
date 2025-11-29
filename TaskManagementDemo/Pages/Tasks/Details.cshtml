@@ -1,0 +1,139 @@
+﻿@page
+@model TaskManagementDemo.Pages.Tasks.DetailsModel
+@{
+    ViewData["Title"] = "Task Details";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h2 class="mb-0">📄 Task Details</h2>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <h3 class="@(Model.Task.IsCompleted ? "text-decoration-line-through text-muted" : "")">
+                            @Model.Task.Title
+                        </h3>
+                        <span class="badge bg-@(Model.Task.Priority switch
+                              {
+                                  "High" => "danger",
+                                  "Medium" => "warning text-dark",
+                                  _ => "secondary"
+                              }) fs-6">
+                            @Model.Task.Priority Priority
+                        </span>
+
+                        @if (Model.Task.IsCompleted)
+                        {
+                            <span class="badge bg-success fs-6 ms-2">✓ Completed</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark fs-6 ms-2">⏳ Pending</span>
+                        }
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-3 fw-bold">Description:</dt>
+                        <dd class="col-sm-9">
+                            @if (!string.IsNullOrEmpty(Model.Task.Description))
+                            {
+                                <p class="text-muted">@Model.Task.Description</p>
+                            }
+                            else
+                            {
+                                <p class="text-muted fst-italic">No description provided</p>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-3 fw-bold">Status:</dt>
+                        <dd class="col-sm-9">
+                            @if (Model.Task.IsCompleted)
+                            {
+                                <span class="text-success fw-bold">✓ Completed</span>
+                            }
+                            else
+                            {
+                                <span class="text-warning fw-bold">⏳ In Progress</span>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-3 fw-bold">Priority:</dt>
+                        <dd class="col-sm-9">
+                            @switch (Model.Task.Priority)
+                            {
+                                case "High":
+                                    <span class="text-danger fw-bold">🔴 High</span>
+                                    break;
+                                case "Medium":
+                                    <span class="text-warning fw-bold">🟡 Medium</span>
+                                    break;
+                                default:
+                                    <span class="text-secondary fw-bold">🟢 Low</span>
+                                    break;
+                            }
+                        </dd>
+
+                        <dt class="col-sm-3 fw-bold">Created Date:</dt>
+                        <dd class="col-sm-9">
+                            📅 @Model.Task.CreatedDate.ToString("dddd, dd MMMM yyyy")
+                            <br />
+                            <small class="text-muted">🕐 @Model.Task.CreatedDate.ToString("HH:mm:ss")</small>
+                        </dd>
+
+                        <dt class="col-sm-3 fw-bold">Due Date:</dt>
+                        <dd class="col-sm-9">
+                            @if (Model.Task.DueDate.HasValue)
+                            {
+                                var daysRemaining = (Model.Task.DueDate.Value - DateTime.Now).Days;
+                                <span>📅 @Model.Task.DueDate.Value.ToString("dddd, dd MMMM yyyy")</span>
+                                <br />
+                                @if (!Model.Task.IsCompleted)
+                                {
+                                    if (daysRemaining < 0)
+                                    {
+                                        <span class="badge bg-danger">Overdue by @Math.Abs(daysRemaining) days</span>
+                                    }
+                                    else if (daysRemaining == 0)
+                                    {
+                                        <span class="badge bg-warning text-dark">Due Today!</span>
+                                    }
+                                    else if (daysRemaining <= 3)
+                                    {
+                                        <span class="badge bg-warning text-dark">Due in @daysRemaining days</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-info">@daysRemaining days remaining</span>
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted fst-italic">No due date set</span>
+                            }
+                        </dd>
+                    </dl>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-page="./Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                        <div>
+                            <a asp-page="./Edit" asp-route-id="@Model.Task.Id" class="btn btn-warning">
+                                <i class="bi bi-pencil"></i> Edit
+                            </a>
+                            <a asp-page="./Delete" asp-route-id="@Model.Task.Id" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Delete
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

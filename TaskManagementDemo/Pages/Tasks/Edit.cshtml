@@ -1,0 +1,84 @@
+﻿@page
+@model TaskManagementDemo.Pages.Tasks.EditModel
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h2 class="mb-0">✏️ Edit Task</h2>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <input type="hidden" asp-for="Task.Id" />
+                        <input type="hidden" asp-for="Task.CreatedDate" />
+
+                        <div class="mb-3">
+                            <label asp-for="Task.Title" class="form-label fw-bold">Title *</label>
+                            <input asp-for="Task.Title" class="form-control" placeholder="Enter task title" required />
+                            <span asp-validation-for="Task.Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Task.Description" class="form-label fw-bold">Description</label>
+                            <textarea asp-for="Task.Description" class="form-control" rows="4"
+                                      placeholder="Enter task description (optional)"></textarea>
+                            <span asp-validation-for="Task.Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Task.Priority" class="form-label fw-bold">Priority *</label>
+                                <select asp-for="Task.Priority" class="form-select">
+                                    <option value="Low">🟢 Low</option>
+                                    <option value="Medium">🟡 Medium</option>
+                                    <option value="High">🔴 High</option>
+                                </select>
+                                <span asp-validation-for="Task.Priority" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Task.DueDate" class="form-label fw-bold">Due Date</label>
+                                <input asp-for="Task.DueDate" type="date" class="form-control" />
+                                <span asp-validation-for="Task.DueDate" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input asp-for="Task.IsCompleted" class="form-check-input" type="checkbox" />
+                            <label asp-for="Task.IsCompleted" class="form-check-label fw-bold">
+                                Mark as completed
+                            </label>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <small>
+                                <strong>Created:</strong> @Model.Task.CreatedDate.ToString("dd/MM/yyyy HH:mm")
+                            </small>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-page="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Back to List
+                            </a>
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="bi bi-save"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
